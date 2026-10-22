@@ -127,6 +127,7 @@ async function build() {
   await mkdir(outputRoot, { recursive: true });
 
   await Promise.all([
+    cp(path.join(projectRoot, ".well-known"), path.join(outputRoot, ".well-known"), { recursive: true }),
     cp(path.join(projectRoot, "assets"), path.join(outputRoot, "assets"), { recursive: true }),
     cp(path.join(projectRoot, "app.js"), path.join(outputRoot, "app.js")),
     cp(path.join(projectRoot, "styles.css"), path.join(outputRoot, "styles.css")),

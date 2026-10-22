@@ -103,3 +103,7 @@ for (const asset of [
 }
 
 console.log(`Validated ${locales.length} localized pages and shared assets.`);
+
+const association = JSON.parse(await readFile(path.join(outputRoot, ".well-known/apple-app-site-association"), "utf8"));
+assert(association.webcredentials.apps.includes("BZQ9JB2YM8.com.smidhus.rephora"), "Missing iOS credential association");
+console.log("Validated iOS credential association.");
