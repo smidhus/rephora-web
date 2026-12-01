@@ -717,11 +717,6 @@ Object.assign(translations.pt, {
   "community.soundtrackBody": "Libere a estação no nível 1. Depois, cada nível adiciona novas músicas."
 });
 
-Object.assign(translations.es, { "download.comingSoon": "Próximamente en" });
-Object.assign(translations.en, { "download.comingSoon": "Coming soon on" });
-Object.assign(translations.de, { "download.comingSoon": "Bald im" });
-Object.assign(translations.fr, { "download.comingSoon": "Bientôt sur" });
-Object.assign(translations.pt, { "download.comingSoon": "Em breve na" });
 
 const sectionFragments = Object.freeze({
   content: { en: "content", es: "contenido", pt: "conteudo", de: "inhalt", fr: "contenu" },
@@ -824,6 +819,13 @@ function applyLocale(locale) {
     playStoreBadge.alt = badgeLabel;
     playStoreBadgeLink?.setAttribute("aria-label", badgeLabel);
   }
+  document.querySelectorAll("[data-ios-store-link]").forEach((link) => {
+    const label = `${dictionary["download.get"]} App Store`;
+    link.setAttribute("aria-label", label);
+    const badge = link.querySelector("[data-ios-badge]");
+    badge.src = `/assets/app-store-badges/${locale}.svg`;
+    badge.alt = label;
+  });
   updateAnswerToggles(locale);
 }
 

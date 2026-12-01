@@ -100,6 +100,10 @@ function localizedDocument(template, translations, sectionFragments, locale) {
   $("[data-play-badge]").attr({ src: `/assets/play-badges/${locale}.png`, alt: badgeLabel });
   $("[data-play-badge-link]").attr("aria-label", badgeLabel);
 
+  const iosLabel = `${requireTranslation(dictionary, "download.get", locale)} App Store`;
+  $("[data-ios-store-link]").attr("aria-label", iosLabel);
+  $("[data-ios-badge]").attr({ src: `/assets/app-store-badges/${locale}.svg`, alt: iosLabel });
+
   const structuredDataElement = $("script[type='application/ld+json']").first();
   const structuredData = JSON.parse(structuredDataElement.html());
   const application = structuredData["@graph"]?.find((entity) => entity["@id"] === `${siteOrigin}/#application`);
